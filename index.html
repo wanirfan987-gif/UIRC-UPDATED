@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UIRC Statistical Unit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <section id="loginPage" class="login-page active">
+    <div class="login-box">
+      <div class="login-logo">
+  UIRC
+</div>
+      <h1>UIRC Login</h1>
+      <p>Digital Methodological Review Dashboard</p>
+
+      <input type="text" id="loginName" placeholder="Enter your name" />
+      <input type="email" id="loginEmail" placeholder="Enter your email" />
+
+      <button onclick="login()">Login as Auditor</button>
+      <p class="small-text">Example email: auditor@gmail.com</p>
+    </div>
+  </section>
+
+  <!-- MAIN SYSTEM -->
+  <div id="mainSystem" class="hidden">
+
+    <header class="topbar">
+      <div class="brand">UIRC Statistical Unit</div>
+
+      <nav>
+        <button onclick="showPage('homePage')">Home</button>
+
+        <div class="dropdown">
+          <button>Cases ▾</button>
+          <div id="caseDropdown" class="dropdown-menu"></div>
+        </div>
+
+        <button onclick="showPage('archivePage')">Archive</button>
+        <button onclick="showPage('missionPage')">Mission</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+
+      <aside class="sidebar">
+        <button onclick="showPage('homePage')">Dashboard</button>
+        <button onclick="showPage('caseBoardPage')">Case Board</button>
+        <button onclick="showPage('archivePage')">Reports Archive</button>
+        <button onclick="showPage('missionPage')">Mission Briefing</button>
+      </aside>
+
+      <section class="content">
+
+        <!-- HOME -->
+        <div id="homePage" class="page active">
+
+          <section class="hero">
+            <h1>Digital Methodological Review Dashboard</h1>
+            <p>
+              Welcome, <b id="auditorName">Auditor</b>. You are assigned as a Junior Compliance Auditor
+              to investigate 5 research proposals flagged with severe statistical flaws.
+            </p>
+            <button onclick="openCase(0)">Start Investigation</button>
+          </section>
+
+ <div class="mission-top-row">
+
+  <div class="mission-card role-card">
+
+    <div class="role-header">
+
+      <div class="role-icon">
+        🕵
+      </div>
+
+      <div>
+        <h2>Your Assignment</h2>
+        <span>UIRC Investigation Unit</span>
+      </div>
+
+    </div>
+
+    <div class="role-info">
+
+      <div class="role-item">
+        <b>Position</b>
+        <span>Junior Compliance Auditor</span>
+      </div>
+
+      <div class="role-item">
+        <b>Status</b>
+        <span class="active-status">ACTIVE</span>
+      </div>
+
+      <div class="role-item">
+        <b>Clearance</b>
+        <span>Level 1 Investigator</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="mission-progress">
+
+    <h2>Investigation Readiness</h2>
+
+    <div class="readiness-bar">
+      <div class="readiness-fill"></div>
+    </div>
+
+    <p>100% Ready</p>
+
+  </div>
+
+</div>
+
+<h2>Featured Investigation</h2>
+
+          <div id="featuredCase" class="featured-case" onclick="openFeaturedCase()">
+            <span id="featuredBadge" class="badge">High Risk</span>
+            <h2 id="featuredTitle">The Online Study Hours File</h2>
+            <p id="featuredPreview">
+              Continuous data may have been forced into artificial groups.
+            </p>
+            <p class="hover-note">Hover to inspect case briefing • Click to open</p>
+
+            <div class="case-hover-info">
+              <p><b>Researcher:</b> <span id="featuredResearcher"></span></p>
+              <p><b>Funding:</b> <span id="featuredFunding"></span></p>
+              <p><b>Issue:</b> <span id="featuredIssue"></span></p>
+            </div>
+          </div>
+
+<div class="mission-card">
+
+<h2>Mission Objectives</h2>
+
+<div class="objective-item">
+✓ Review proposal evidence
+</div>
+
+<div class="objective-item">
+✓ Detect statistical flaws
+</div>
+
+<div class="objective-item">
+✓ Repair incorrect engines
+</div>
+
+<div class="objective-item">
+✓ Build H0 & H1
+</div>
+
+<div class="objective-item">
+✓ Submit compliance files
+</div>
+
+</div>
+
+          <h2>University Status</h2>
+          <div class="status-grid">
+            <div class="status-card">
+  <h4>University Reputation</h4>
+  <p id="repHome">100%</p>
+
+  <div class="rep-bar">
+    <div id="repFill" class="rep-fill"></div>
+  </div>
+
+  <small id="repStatus">🟢 Strong</small>
+</div>
+
+<div class="status-card">
+  <h4>MOHE Risk Meter</h4>
+
+  <div class="risk-meter-wrap">
+  <div class="risk-meter">
+    <div class="risk-arc"></div>
+    <div id="riskNeedle" class="risk-needle"></div>
+    <div class="risk-center"></div>
+  </div>
+</div>
+
+  <p id="riskHome">10%</p>
+  <small id="riskStatus">🟢 Safe</small>
+</div>
+            <div class="status-card">
+              <h4>Compliance Score</h4>
+              <p id="scoreHome">0</p>
+            </div>
+            <div class="status-card">
+              <h4>Cases Solved</h4>
+              <p id="solvedHome">0 / 5</p>
+            </div>
+          </div>
+
+
+          <h2>Critical Case Files</h2>
+          <div id="homeCaseCards" class="case-row"></div>
+
+        </div>
+
+        <!-- CASE BOARD -->
+        <div id="caseBoardPage" class="page">
+          <h1>Investigation Case Board</h1>
+          <div id="caseBoard" class="case-grid"></div>
+        </div>
+
+<!-- INVESTIGATION -->
+<div id="investigationPage" class="page">
+  <p class="breadcrumb">Home &gt; Cases &gt; <span id="breadcrumbCase"></span></p>
+
+  <div class="case-header">
+    <h1 id="caseTitle"></h1>
+    <span id="caseRisk" class="badge"></span>
+  </div>
+
+  <div class="card">
+    <p><b>Researcher:</b> <span id="caseResearcher"></span></p>
+    <p><b>Funding Request:</b> <span id="caseFunding"></span></p>
+    <p><b>Status:</b> Pending Compliance Investigation</p>
+  </div>
+
+  <h2>Evidence Board</h2>
+  <div class="evidence-grid">
+    <button onclick="openEvidence('objective')">Research Objective</button>
+    <button onclick="openEvidence('variables')">Variable Report</button>
+    <button onclick="openEvidence('design')">Research Design</button>
+    <button onclick="openEvidence('engine')">Current Engine</button>
+  </div>
+
+  <div class="progress-box">
+    Evidence Viewed: <span id="evidenceCount">0</span> / 4
+  </div>
+
+  <div class="report-card">
+    <h3>Variable Identification Audit</h3>
+
+    <p>Identify the Independent Variable (IV)</p>
+    <select id="ivSelect">
+      <option value="">Select IV</option>
+    </select>
+
+    <br><br>
+
+    <p>Identify the Dependent Variable (DV)</p>
+    <select id="dvSelect">
+      <option value="">Select DV</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="checkVariables()">Verify Variables</button>
+  </div>
+
+  <button id="toFindingBtn" disabled onclick="showFinding()">Continue to Finding</button>
+</div>
+
+        <!-- FINDING -->
+        <div id="findingPage" class="page">
+          <h1>Investigation Finding</h1>
+          <p>Identify the methodological issue found in the proposal.</p>
+          <div id="findingOptions" class="option-grid"></div>
+        </div>
+
+        <!-- REPAIR -->
+        <div id="repairPage" class="page">
+          <h1>Method Repair Lab</h1>
+
+          <div class="engine-box">
+            <p>Current Statistical Engine</p>
+            <h2 id="wrongEngine"></h2>
+          </div>
+
+          <p>Select the correct replacement engine:</p>
+          <div id="engineOptions" class="option-grid"></div>
+        </div>
+
+        <!-- REPORT -->
+        <div id="reportPage" class="page">
+          <h1>Compliance Investigation Report</h1>
+
+          <div class="report-card">
+            <p><b>Finding:</b> <span id="reportFinding"></span></p>
+            <p><b>Impact:</b> <span id="reportImpact"></span></p>
+            <p><b>Recommended Engine:</b> <span id="reportEngine"></span></p>
+          </div>
+
+          <button onclick="startHypothesisGame()">Build H0 / H1</button>
+
+<div id="hypothesisBox" class="report-card hidden">
+  <h3>Hypothesis Builder</h3>
+
+  <p><b>H0:</b> There is no significant 
+    <select id="h0Blank">
+      <option value="">Choose word</option>
+      <option value="relationship">relationship</option>
+      <option value="difference">difference</option>
+      <option value="dependence">dependence</option>
+    </select>
+    <span id="h0Tail"></span>
+  </p>
+
+  <p><b>H1:</b> There is a significant 
+    <select id="h1Blank">
+      <option value="">Choose word</option>
+      <option value="relationship">relationship</option>
+      <option value="difference">difference</option>
+      <option value="dependence">dependence</option>
+    </select>
+    <span id="h1Tail"></span>
+  </p>
+
+  <button onclick="checkHypothesisGame()">Verify Hypothesis</button>
+</div>
+
+          <button id="submitRecommendationBtn"
+onclick="prepareSubmission()"
+disabled>
+
+Submit Compliance Recommendation
+
+</button>
+        </div>
+
+        
+
+        <!-- SUBMISSION -->
+<div id="submissionPage" class="page">
+  <p class="breadcrumb">Home &gt; Compliance Report &gt; File Submission</p>
+
+  <div class="submission-hero">
+    <div>
+      <h1>Compliance File Submission</h1>
+      <p>
+        Review the corrected methodological file before transmitting it to the UIRC compliance database.
+      </p>
+    </div>
+
+    <span class="submission-status">READY TO SUBMIT</span>
+  </div>
+
+  <div class="submission-layout">
+
+    <div class="submission-file-card">
+      <div class="file-icon">📁</div>
+
+      <div>
+        <h2 id="submitCase">Case Title</h2>
+        <p><b>Researcher:</b> <span id="submitResearcher"></span></p>
+        <p><b>Correct Statistical Engine:</b> <span id="submitEngine"></span></p>
+        <p><b>Recommended Action:</b> Return for Methodological Revision</p>
+      </div>
+    </div>
+
+    <div class="submission-checklist">
+      <h3>Submission Checklist</h3>
+
+      <div class="check-item completed">✓ Evidence Reviewed</div>
+      <div class="check-item completed">✓ Methodological Error Identified</div>
+      <div class="check-item completed">✓ Statistical Engine Repaired</div>
+      <div class="check-item completed">✓ H0 / H1 Verified</div>
+      <div class="check-item completed">✓ Compliance Report Generated</div>
+    </div>
+
+  </div>
+
+  <div class="transmission-panel">
+    <h3>UIRC Database Transmission</h3>
+
+    <div class="transmission-row">
+      <span>Destination</span>
+      <b>UIRC Compliance Database</b>
+    </div>
+
+    <div class="transmission-row">
+      <span>File Type</span>
+      <b>Methodological Review Report</b>
+    </div>
+
+    <div class="transmission-row">
+      <span>Security Clearance</span>
+      <b>Junior Auditor Verified</b>
+    </div>
+
+    <button onclick="confirmSubmission()">Transmit Compliance File</button>
+  </div>
+</div>
+        <!-- ARCHIVE -->
+        <div id="archivePage" class="page">
+
+  <h1>Closed Investigation Archive</h1>
+
+  <p>
+    All completed methodological investigations are stored here for future compliance reference.
+  </p>
+
+  <div class="archive-summary">
+
+    <div class="archive-stat">
+      <h3 id="archiveSolved">0</h3>
+      <p>Cases Closed</p>
+    </div>
+
+    <div class="archive-stat">
+      <h3 id="archiveScore">0</h3>
+      <p>Compliance Score</p>
+    </div>
+
+    <div class="archive-stat">
+      <h3 id="archiveRep">100%</h3>
+      <p>University Reputation</p>
+    </div>
+
+  </div>
+
+  <div id="archiveList" class="case-grid"></div>
+
+</div>
+
+        <!-- MISSION -->
+<div id="missionPage" class="page">
+  <div class="mission-alert-banner">
+  🚨 ACTIVE CRISIS: 40% OF RESEARCH PROPOSALS FAILED COMPLIANCE REVIEW
+</div>
+  <div class="mission-hero">
+    <span class="mission-alert">⚠ UIRC CRISIS BRIEFING</span>
+    <h1>Mission Briefing</h1>
+    <p>
+      The University Research Integrity & Compliance office is facing a major research integrity crisis.
+    </p>
+  </div>
+
+  <div class="mission-grid">
+
+    <div class="mission-card cover-card">
+
+<h2>Cover Story</h2>
+
+<p>
+The University Research Integrity & Compliance (UIRC) office is facing a major crisis.
+Every year, university lecturers rely heavily on research grants to sustain the university's academic and operational developments.
+</p>
+
+<p>
+However, the UIRC board has discovered that 40% of last year's approved grants used incorrect statistical tests and poorly designed research methodologies.
+</p>
+
+<p>
+Because of these methodological flaws, some research findings were completely inaccurate.
+The university's academic reputation is now under serious threat and the Ministry of Higher Education (MOHE) is considering freezing future research funding.
+</p>
+
+<p>
+To prevent this funding freeze, the UIRC has launched a high-stakes taskforce called the
+<b>Digital Methodological Review Dashboard</b>.
+</p>
+
+<p>
+All new research proposals must now pass through this compliance system before any funding is released.
+As a <b>Junior Compliance Auditor</b>, your workstation contains five critical research case files that have been flagged for methodological review.
+</p>
+
+<p>
+Your mission is to investigate each proposal, identify hidden statistical flaws, repair the incorrect methodology, construct the correct hypotheses, and submit an official compliance recommendation to protect the university's research future.
+</p>
+
+</div>
+
+    <div class="mission-card">
+      <h2>Your Role</h2>
+      <p><b>Position:</b> Junior Compliance Auditor</p>
+      <p><b>Department:</b> University Research Integrity & Compliance</p>
+      <p><b>Responsibility:</b> Audit flagged research proposals before funding is released.</p>
+    </div>
+
+    <div class="mission-card">
+      <h2>Mission Objective</h2>
+      <div class="mission-step">1. Investigate research evidence</div>
+      <div class="mission-step">2. Detect methodological flaws</div>
+      <div class="mission-step">3. Repair statistical engine</div>
+      <div class="mission-step">4. Build H0 and H1</div>
+      <div class="mission-step">5. Submit compliance file</div>
+    </div>
+
+    <div class="mission-card threat-card">
+      <h2>Current Threat</h2>
+      <div class="threat-number">40%</div>
+      <p>of last year’s approved grants contained methodological flaws.</p>
+      <p class="danger-text">MOHE Funding Freeze Risk Active</p>
+    </div>
+  </div>
+
+  <div class="mission-timeline">
+    <h2>Investigation Workflow</h2>
+
+    <div class="timeline-line">
+      <div class="timeline-item">Receive File</div>
+      <div class="timeline-item">Review Evidence</div>
+      <div class="timeline-item">Repair Method</div>
+      <div class="timeline-item">Build Hypothesis</div>
+      <div class="timeline-item">Submit File</div>
+    </div>
+  </div>
+</div>
+
+        <!-- FINAL -->
+        <div id="finalPage" class="page">
+          <h1>Final Taskforce Report</h1>
+
+          <div class="report-card">
+            <p><b>Cases Solved:</b> <span id="finalSolved"></span></p>
+            <p><b>University Reputation:</b> <span id="finalRep"></span></p>
+            <p><b>MOHE Risk:</b> <span id="finalRisk"></span></p>
+            <p><b>Compliance Score:</b> <span id="finalScore"></span></p>
+            <h2 id="rankText"></h2>
+          </div>
+
+          <button onclick="restartGame()">Restart Prototype</button>
+        </div>
+
+      </section>
+
+      <aside class="right-panel">
+        <div class="coach-card">
+  <div class="coach-header">
+    <div class="coach-avatar">CCO</div>
+    <div>
+      <h3>Chief Compliance Officer</h3>
+      <span>Coach-Based Feedback</span>
+    </div>
+  </div>
+
+  <div class="coach-message">
+    <p id="coachText">
+      Auditor, inspect the evidence carefully before submitting any compliance file.
+    </p>
+  </div>
+</div>
+
+        <div class="mini-status upgraded-status">
+  <h3>🕵 Command Center</h3>
+
+  <div class="side-status-card">
+    <span>University Reputation</span>
+    <b id="repSide">100%</b>
+
+    <div class="side-bar">
+      <div id="repSideFill" class="side-bar-fill"></div>
+    </div>
+
+    <small id="repSideStatus">🟢 Strong</small>
+  </div>
+
+  <div class="side-status-card">
+    <span>MOHE Risk Level</span>
+    <b id="riskSide">10%</b>
+
+    <div class="side-risk-dots">
+      <div id="riskDot1" class="risk-dot active"></div>
+      <div id="riskDot2" class="risk-dot"></div>
+      <div id="riskDot3" class="risk-dot"></div>
+    </div>
+
+    <small id="riskSideStatus">🟢 Safe</small>
+  </div>
+
+  <div class="side-status-card">
+    <span>Compliance Score</span>
+    <b id="scoreSide">0</b>
+    <small id="sideRank">Rookie Auditor</small>
+  </div>
+</div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- POPUP -->
+  <div id="popupOverlay" class="popup-overlay hidden">
+    <div class="popup">
+      <h2 id="popupTitle"></h2>
+      <div id="popupMessage"></div>
+      <div id="popupButtons"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
